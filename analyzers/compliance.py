@@ -51,6 +51,8 @@ class ComplianceAnalyzer(BaseAnalyzer):
             )
 
     def _check_screen_lock_timeout(self):
+        if self._skip_if_not_collected("registry_hardening", "DR-CMP-002", "Screen lock timeout"):
+            return
         hardening = self._get_section("registry_hardening", {})
 
         timeout_seconds = hardening.get("screen_lock_timeout_seconds")

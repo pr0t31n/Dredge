@@ -60,6 +60,57 @@ class BaseAnalyzer:
     def _get_section(self, key, default=None):
         return self.data.get(key, default)
 
+    def _was_collected(self, section_name):
+        """Did the collector actually gather this section?
+
+        Absence of a hardening value only implies the insecure Windows
+        default when the section was collected (the key is genuinely unset).
+        If the section was never collected we have no evidence, so a detector
+        that treats "absent" as "insecure default" must honest-skip instead of
+        asserting — otherwise Dredge over-reports on hosts where a collection
+        phase failed or was deliberately skipped. Detectors that already guard
+        on ``is not None`` need not call this.
+        """
+        collected = self.data.get("sections_collected")
+        if isinstance(collected, (list, tuple, set)) and section_name in collected:
+            return True
+        for manifest_key in ("sections_failed", "sections_skipped"):
+            missing = self.data.get(manifest_key)
+            if isinstance(missing, (list, tuple, set)) and section_name in missing:
+                return False
+        # No manifest entry for this section (e.g. an older collection that
+        # predates the manifest) → infer from the payload so we never suppress
+        # a genuine finding.
+        section = self.data.get(section_name)
+        if isinstance(section, dict):
+            return len(section) > 0 and "error" not in section
+        if isinstance(section, (list, tuple)):
+            return len(section) > 0
+        return section is not None
+
+    def _skip_if_not_collected(self, section_name, catalogue_id, control):
+        """Guard for a detector that treats an absent value as the insecure
+        default. Returns False if ``section_name`` was collected (the caller
+        proceeds, and an absent key then genuinely implies the default). If the
+        section was not collected, records an INFO "not assessed" finding under
+        the control's own catalogue id and returns True, so the caller
+        honest-skips instead of asserting a finding from missing evidence.
+        """
+        if self._was_collected(section_name):
+            return False
+        self._add_finding(
+            catalogue_id, f"{control} — Not Assessed", "INFO",
+            f"{control} could not be assessed: the '{section_name}' collection "
+            f"section was not gathered for this host, so the relevant values "
+            f"are unknown.",
+            "Absence of the data is not evidence of a misconfiguration — the "
+            "result is unknown rather than compliant or non-compliant.",
+            f"Re-run collection with the '{section_name}' phase enabled to "
+            f"assess {control.lower()}.",
+            remediation_effort="Easy",
+        )
+        return True
+
     def _is_server(self):
         product = self.os_info.get("product_type", "")
         if isinstance(product, str):

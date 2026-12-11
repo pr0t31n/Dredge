@@ -273,6 +273,8 @@ class HardeningAnalyzer(BaseAnalyzer):
             )
 
     def _check_llmnr(self):
+        if self._skip_if_not_collected("registry_hardening", "DR-HDN-011", "LLMNR hardening"):
+            return
         llmnr = self._reg("EnableMulticast")
         if llmnr is None or int(llmnr) != 0:
             self._add_finding(
@@ -291,6 +293,8 @@ class HardeningAnalyzer(BaseAnalyzer):
             )
 
     def _check_wpad(self):
+        if self._skip_if_not_collected("registry_hardening", "DR-HDN-012", "WPAD hardening"):
+            return
         wpad = self._reg("WpadOverride")
         wins = self._reg("EnableWINS")
         if wpad is None and (wins is None or int(wins) != 0):
@@ -493,6 +497,8 @@ class HardeningAnalyzer(BaseAnalyzer):
             )
 
     def _check_audit_policy(self):
+        if self._skip_if_not_collected("registry_hardening", "DR-HDN-024", "Audit policy"):
+            return
         audit = self._get_section("registry_hardening", {}).get("audit_policy", {})
         if not isinstance(audit, dict):
             return
@@ -575,6 +581,8 @@ class HardeningAnalyzer(BaseAnalyzer):
         return section.get(key, default)
 
     def _check_applocker(self):
+        if self._skip_if_not_collected("registry_hardening", "DR-HDN-026", "Application whitelisting"):
+            return
         applocker = self._reg("AppLocker")
         wdac = self._reg("WDAC")
         if applocker is None and wdac is None:
@@ -679,6 +687,8 @@ class HardeningAnalyzer(BaseAnalyzer):
             )
 
     def _check_asr_rules(self):
+        if self._skip_if_not_collected("defender_detailed", "DR-HDN-032", "ASR rules"):
+            return
         asr = self._defender("asr_rules")
         if asr is None or (isinstance(asr, dict) and not asr.get("ids")):
             self._add_finding(
@@ -727,6 +737,8 @@ class HardeningAnalyzer(BaseAnalyzer):
             )
 
     def _check_exploit_protection(self):
+        if self._skip_if_not_collected("defender_detailed", "DR-HDN-035", "Exploit protection"):
+            return
         ep = self._defender("exploit_protection")
         if ep is None or (isinstance(ep, dict) and not ep):
             self._add_finding(
@@ -886,6 +898,8 @@ class HardeningAnalyzer(BaseAnalyzer):
             )
 
     def _check_audit_subcategories(self):
+        if self._skip_if_not_collected("registry_hardening", "DR-HDN-042", "Audit subcategories"):
+            return
         audit = self._get_section("registry_hardening", {}).get("audit_policy", {})
         if not isinstance(audit, dict):
             return
@@ -1103,6 +1117,8 @@ class HardeningAnalyzer(BaseAnalyzer):
     # DR-HDN-050  Removable Storage Policy
     # ------------------------------------------------------------------ #
     def _check_removable_storage(self):
+        if self._skip_if_not_collected("registry_hardening", "DR-HDN-050", "Removable storage policy"):
+            return
         reg = self._get_section("registry_hardening", {})
         if not isinstance(reg, dict):
             return
@@ -1151,6 +1167,8 @@ class HardeningAnalyzer(BaseAnalyzer):
     # DR-HDN-051-053  Expanded Audit Subcategories
     # ------------------------------------------------------------------ #
     def _check_expanded_audit_subcategories(self):
+        if self._skip_if_not_collected("registry_hardening", "DR-HDN-051", "Expanded audit subcategories"):
+            return
         audit = self._get_section("registry_hardening", {}).get("audit_policy", {})
         if not isinstance(audit, dict):
             return
@@ -1354,6 +1372,8 @@ class HardeningAnalyzer(BaseAnalyzer):
     # DR-HDN-060  CIS Baseline Comparison
     # ------------------------------------------------------------------ #
     def _check_cis_baseline(self):
+        if self._skip_if_not_collected("registry_hardening", "DR-HDN-060", "CIS baseline"):
+            return
         reg = self._get_section("registry_hardening", {})
         if not isinstance(reg, dict):
             return
