@@ -43,21 +43,44 @@ Security testing is a professional discipline with significant ethical and legal
 
 </details>
 
-# Dredge — Windows Endpoint Security Auditor
+# Dredge — Windows & Linux Endpoint Security Auditor
 
-Two-component tool for auditing Windows desktop and server security posture:
+Collector + analyzer tool for auditing endpoint security posture across
+**Windows** and **Debian-family Linux** (Debian, Ubuntu, and other apt/dpkg +
+systemd distributions):
 
-1. **PowerShell Collector** (`dredge_collect.ps1`) — runs on the target Windows machine, gathers 26 categories of security-relevant data, outputs a single JSON file.
-2. **Python Analyzer** (`dredge.py`) — parses the collection JSON, runs 19 analysis modules, generates 150+ security findings mapped to CIS Benchmarks, DISA STIGs, and NIST frameworks.
+1. **Collectors** — run on the target host and write a single JSON file:
+   - **Windows:** `dredge_collect.ps1` (PowerShell) — 26 data categories.
+   - **Debian/Ubuntu:** `dredge_collect_debian.sh` (bash, stdlib-only) — 17
+     data sections. Read-only (no config change).
+2. **Python Analyzer** (`dredge.py`) — parses the collection JSON, auto-detects
+   the platform (via the collection's `platform`/`os_family` marker; Windows is
+   the default for markerless collections), and runs the matching analyzer
+   registry: **19 Windows analyzers → 150+ findings** or **6 Linux analyzers →
+   37 findings**, mapped to CIS Benchmarks, DISA STIGs and NIST frameworks.
 
+**Family-based Linux collectors.** Linux distributions differ in package
+managers (apt/dnf/pacman/zypper), service and network managers, and firewalls,
+so collection is split *by family*. Each family collector normalizes its host
+into one **common Linux schema**; the Linux analyzers read that schema and are
+therefore family-agnostic and shared across every future Linux collector
+(`dredge_collect_debian.sh` is the first). To add a family, add a collector that
+emits the common schema — no analyzer changes are needed for checks the schema
+already covers.
 
 > **[View full documentation on the Codex Wiki](https://wiki.pr0t31n.com/tools/dredge)** — detailed features, CLI reference, findings catalogue, and integration guides.
 
 ## Requirements
 
-- **Collector**: PowerShell 5.1+ (Windows 7 SP1 through Windows Server 2025)
+- **Windows collector**: PowerShell 5.1+ (Windows 7 SP1 through Windows Server 2025)
+- **Debian collector**: bash + coreutils on the target (Debian/Ubuntu and
+  derivatives); uses `dpkg-query`, `systemctl`, `ss`, `ip`, `sysctl`, `find`,
+  `getent`, `stat`. Optional tools (`ufw`/`nft`/`iptables`, `aa-status`,
+  `mokutil`, `auditd`) enrich specific sections and degrade to honest-skip when
+  absent. Runs as any user; run as **root** for the fullest data
+  (shadow/sudoers, `sshd -T`, auditd state).
 - **Analyzer**: Python 3.10+, Linux/macOS/Windows
-- **Remote mode**: pywinrm (installed via `requirements.txt`)
+- **Remote mode**: pywinrm (installed via `requirements.txt`) — Windows only
 
 ## Installation
 
@@ -81,6 +104,23 @@ python3 install.py
    python3 dredge.py --collection /path/to/dredge_collection_HOST_20261008.json \
                       --output-dir /path/to/output \
                       --client ACME
+   ```
+
+### Option 1b: Debian/Ubuntu Import Mode
+
+1. Copy `dredge_collect_debian.sh` to the target Linux host.
+2. Run the collector (as root for the fullest data — shadow/sudoers/`sshd -T`):
+   ```bash
+   sudo bash ./dredge_collect_debian.sh -o /tmp
+   ```
+   It writes `dredge_collection_<hostname>_<timestamp>.json` and prints the path.
+   It is **read-only**: it changes no configuration (`apt-get -s` is
+   simulate-only); the only write is its own output JSON.
+3. Transfer the JSON to the analysis machine and run the analyzer exactly as for
+   Windows — the platform is auto-detected:
+   ```bash
+   python3 dredge.py --collection /path/to/dredge_collection_HOST_20261214.json \
+                      --output-dir /path/to/output --client ACME
    ```
 
 ### Option 2: Remote Mode (WinRM)
@@ -187,6 +227,29 @@ All flags accepted by `dredge.py`:
 | ADCS | DR-ADCS | 6 | ESC1-ESC6 certificate template misconfigurations |
 | Disk & Storage | DR-DISK | 12 | Disk health, unencrypted volumes, recovery partitions, storage capacity |
 | Hardware | DR-HW | 3 | GPU issues, firmware status, hardware inventory |
+
+## Linux Analyzer Modules (6) — Debian-family collections
+
+Selected automatically for collections carrying `platform: linux`. All findings
+use the `DR-LNX-*` prefix.
+
+| Module | Skip name | Key Checks |
+|--------|-----------|------------|
+| Linux System | `linux_system` | Unsupported release (EOL), pending security updates, unattended-upgrades, time sync, persistent logging, auditd |
+| Linux Accounts | `linux_accounts` | Multiple UID 0, empty passwords, passwordless sudo (NOPASSWD), system accounts with login shells, password policy, sudo membership |
+| Linux SSH | `linux_ssh` | PermitRootLogin, PasswordAuthentication, PermitEmptyPasswords, X11Forwarding, MaxAuthTries, LoginGraceTime |
+| Linux Network | `linux_network` | No/weak host firewall, IP forwarding, cleartext/legacy listeners (Telnet/FTP/rsh/NFS), insecure packages |
+| Linux Kernel | `linux_kernel` | sysctl hardening (ASLR, kptr/dmesg restrict, redirects, suid_dumpable…), unneeded modules, AppArmor/MAC |
+| Linux Filesystem | `linux_filesystem` | /etc/shadow perms, /tmp separation & mount options, world-writable dirs, unexpected SUID, world-writable cron, GRUB password |
+
+### Debian Collector Sections (17)
+
+`system_info`, `installed_software`, `updates`, `services`, `open_ports`,
+`network_config`, `firewall`, `users`, `ssh_config`, `kernel_hardening`,
+`filesystem`, `cron`, `logging`, `modules`, `insecure_packages`, `apparmor`,
+`boot`. Each is independently skippable via `--skip "s1 s2"`, and the output
+JSON records `sections_collected` / `sections_skipped` / `sections_failed` so
+the analyzer honest-skips checks whose evidence was not gathered.
 
 ## Output Files
 

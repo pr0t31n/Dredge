@@ -85,6 +85,36 @@ def verify_install():
     except SyntaxError as e:
         print(f"  WARNING: dredge.py syntax error: {e}")
 
+    # Verify the Linux-family analyzers parse (added alongside the Debian
+    # collector); a syntax error here would disable Linux analysis silently.
+    import ast as _ast
+    _lin = ["linux_system", "linux_accounts", "linux_ssh", "linux_network",
+            "linux_kernel", "linux_filesystem"]
+    _lin_ok = 0
+    for _m in _lin:
+        _p = base / "analyzers" / f"{_m}.py"
+        try:
+            _ast.parse(_p.read_text())
+            _lin_ok += 1
+        except (SyntaxError, FileNotFoundError, OSError) as e:
+            print(f"  WARNING: analyzers/{_m}.py: {e}")
+    print(f"  Linux analyzers OK: {_lin_ok}/{len(_lin)}")
+
+    # Validate the Debian collector shell syntax when bash is available.
+    _deb = base / "dredge_collect_debian.sh"
+    if _deb.exists():
+        import shutil, subprocess
+        if shutil.which("bash"):
+            try:
+                _r = subprocess.run(["bash", "-n", str(_deb)],
+                                    capture_output=True, text=True, timeout=30)
+                print("  dredge_collect_debian.sh syntax OK" if _r.returncode == 0
+                      else f"  WARNING: debian collector syntax: {_r.stderr.strip()}")
+            except (subprocess.SubprocessError, OSError):
+                print("  (skipped debian collector syntax check)")
+        else:
+            print("  debian collector present (bash not available to syntax-check)")
+
     version_file = base / "VERSION"
     if version_file.exists():
         ver = version_file.read_text().strip()
@@ -106,8 +136,9 @@ def main():
     print("Usage:")
     print("  Import mode:  python3 dredge.py --collection <json_path>")
     print("  Remote mode:  python3 dredge.py --winrm-host <host> --winrm-user <user> --winrm-pass <pass>")
-    print("\nPowerShell collector:")
-    print("  Run dredge_collect.bat (or .ps1) on the Windows target machine")
+    print("\nCollectors (run on the target, then analyze the JSON offline):")
+    print("  Windows:       dredge_collect.bat (or .ps1) on the target host")
+    print("  Debian/Ubuntu: ./dredge_collect_debian.sh on the target host")
 
 
 if __name__ == "__main__":

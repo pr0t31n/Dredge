@@ -1,5 +1,12 @@
 #!/usr/bin/env python3
-"""Dredge — Windows Endpoint Security Auditor (Analysis Engine)."""
+"""Dredge — Windows & Linux Endpoint Security Auditor (Analysis Engine).
+
+Analyzes a collection JSON from a target endpoint. Windows collections come
+from dredge_collect.ps1; Linux-family collections come from a per-family
+collector (e.g. dredge_collect_debian.sh) that normalizes each family's
+package/service/network/firewall managers into one common Linux schema. The
+analyzer auto-detects the platform and runs the matching analyzer registry.
+"""
 import argparse
 import csv
 import json
@@ -131,6 +138,15 @@ from analyzers.persistence import PersistenceAnalyzer
 from analyzers.adcs import ADCSAnalyzer
 from analyzers.disk_storage import DiskStorageAnalyzer
 from analyzers.hardware import HardwareInventoryAnalyzer
+
+# Linux-family analyzers (consume the common Linux schema emitted by the
+# family-specific collectors, e.g. dredge_collect_debian.sh).
+from analyzers.linux_system import LinuxSystemAnalyzer
+from analyzers.linux_accounts import LinuxAccountAnalyzer
+from analyzers.linux_ssh import LinuxSSHAnalyzer
+from analyzers.linux_network import LinuxNetworkAnalyzer
+from analyzers.linux_kernel import LinuxKernelAnalyzer
+from analyzers.linux_filesystem import LinuxFilesystemAnalyzer
 
 from threat_intel.static_lists import ThreatIntelChecker
 
@@ -288,30 +304,66 @@ def extract_os_info(data):
     }
 
 
+WINDOWS_ANALYZERS = [
+    ("system", SystemAnalyzer),
+    ("hardening", HardeningAnalyzer),
+    ("network", NetworkAnalyzer),
+    ("users", UserAnalyzer),
+    ("active_directory", ADAnalyzer),
+    ("processes", ProcessAnalyzer),
+    ("browsers", BrowserAnalyzer),
+    ("remote_mgmt", RemoteManagementAnalyzer),
+    ("server_software", ServerSoftwareAnalyzer),
+    ("event_logs", EventLogAnalyzer),
+    ("software", SoftwareAnalyzer),
+    ("certificates", CertificateAnalyzer),
+    ("compliance", ComplianceAnalyzer),
+    ("credential_exposure", CredentialExposureAnalyzer),
+    ("privilege_escalation", PrivilegeEscalationAnalyzer),
+    ("persistence", PersistenceAnalyzer),
+    ("adcs", ADCSAnalyzer),
+    ("disk_storage", DiskStorageAnalyzer),
+    ("hardware", HardwareInventoryAnalyzer),
+]
+
+# Linux-family registry. The collector normalizes each family's package /
+# network / firewall managers into one common schema, so these analyzers are
+# family-agnostic and are reused by every Linux-family collector.
+LINUX_ANALYZERS = [
+    ("linux_system", LinuxSystemAnalyzer),
+    ("linux_accounts", LinuxAccountAnalyzer),
+    ("linux_ssh", LinuxSSHAnalyzer),
+    ("linux_network", LinuxNetworkAnalyzer),
+    ("linux_kernel", LinuxKernelAnalyzer),
+    ("linux_filesystem", LinuxFilesystemAnalyzer),
+]
+
+_LINUX_FAMILIES = {"debian", "ubuntu", "rhel", "fedora", "centos", "arch",
+                   "suse", "opensuse", "alpine", "linux"}
+
+
+def _is_linux_collection(data):
+    """True when the collection came from a Linux-family collector.
+
+    Windows collections (dredge_collect.ps1) carry no ``platform`` key, so the
+    default is Windows and existing collections are unaffected.
+    """
+    if not isinstance(data, dict):
+        return False
+    plat = str(data.get("platform", "")).strip().lower()
+    fam = str(data.get("os_family", "")).strip().lower()
+    return plat == "linux" or fam in _LINUX_FAMILIES
+
+
 def run_analyzers(data, hostname, ip, os_info, threat_intel, skip=None):
     skip = set(skip or [])
 
-    analyzer_classes = [
-        ("system", SystemAnalyzer),
-        ("hardening", HardeningAnalyzer),
-        ("network", NetworkAnalyzer),
-        ("users", UserAnalyzer),
-        ("active_directory", ADAnalyzer),
-        ("processes", ProcessAnalyzer),
-        ("browsers", BrowserAnalyzer),
-        ("remote_mgmt", RemoteManagementAnalyzer),
-        ("server_software", ServerSoftwareAnalyzer),
-        ("event_logs", EventLogAnalyzer),
-        ("software", SoftwareAnalyzer),
-        ("certificates", CertificateAnalyzer),
-        ("compliance", ComplianceAnalyzer),
-        ("credential_exposure", CredentialExposureAnalyzer),
-        ("privilege_escalation", PrivilegeEscalationAnalyzer),
-        ("persistence", PersistenceAnalyzer),
-        ("adcs", ADCSAnalyzer),
-        ("disk_storage", DiskStorageAnalyzer),
-        ("hardware", HardwareInventoryAnalyzer),
-    ]
+    if _is_linux_collection(data):
+        analyzer_classes = LINUX_ANALYZERS
+        _log(f"Linux-family collection detected (os_family="
+             f"{data.get('os_family', '?')}) — running Linux analyzers")
+    else:
+        analyzer_classes = WINDOWS_ANALYZERS
 
     all_findings = []
     analyzers_run = []
@@ -562,7 +614,7 @@ def write_output(findings, summary, output_dir, client_short=None, data=None):
 
 def main():
     parser = argparse.ArgumentParser(
-        description=f"Dredge v{VERSION} — Windows Endpoint Security Auditor")
+        description=f"Dredge v{VERSION} — Windows & Linux Endpoint Security Auditor")
     parser.add_argument("--collection", "-c",
                         help="Path to collection JSON or CMD collection directory")
     parser.add_argument("--winrm-host",

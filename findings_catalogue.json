@@ -530,7 +530,7 @@
     ],
     "metasploit_modules": [],
     "kev": false,
-    "remediation_brief": "Disable DES and RC4 encryption types in the domain. Set msDS-SupportedEncryptionTypes to support only AES128 (0x08) and AES256 (0x10). Test thoroughly \u2014 legacy systems (especially pre-2008 R2) may require RC4. Migrate legacy systems before disabling.",
+    "remediation_brief": "Disable DES and RC4 encryption types in the domain. Set msDS-SupportedEncryptionTypes to support only AES128 (0x08) and AES256 (0x10). Test thoroughly — legacy systems (especially pre-2008 R2) may require RC4. Migrate legacy systems before disabling.",
     "remediation_component": "Access Control",
     "remediation_category": "Active Directory",
     "remediation_effort": "Moderate",
@@ -689,7 +689,7 @@
     "searchsploit_terms": [],
     "metasploit_modules": [],
     "kev": false,
-    "remediation_brief": "Raise the domain and forest functional levels after ensuring all Domain Controllers are running a supported Windows Server version. This is a one-way operation \u2014 test in a lab environment first. Target at minimum Windows Server 2016 functional level.",
+    "remediation_brief": "Raise the domain and forest functional levels after ensuring all Domain Controllers are running a supported Windows Server version. This is a one-way operation — test in a lab environment first. Target at minimum Windows Server 2016 functional level.",
     "remediation_component": "Access Control",
     "remediation_category": "Active Directory",
     "remediation_effort": "Significant",
@@ -869,7 +869,7 @@
     ],
     "risk": "MEDIUM",
     "description": "The krbtgt account password has not been changed in an extended period (typically 180+ days). The krbtgt account is used to encrypt all Kerberos Ticket Granting Tickets (TGTs) in the domain. If its key material is compromised, an attacker can forge Golden Tickets.",
-    "impact": "A compromised krbtgt key enables Golden Ticket attacks, granting the attacker unrestricted access to any resource in the domain for the lifetime of the key. Kerberos maintains two most-recent krbtgt key versions \u2014 rotating the password invalidates the oldest one. Microsoft recommends rotating the krbtgt password at least every 180 days, and immediately after any suspected domain compromise.",
+    "impact": "A compromised krbtgt key enables Golden Ticket attacks, granting the attacker unrestricted access to any resource in the domain for the lifetime of the key. Kerberos maintains two most-recent krbtgt key versions — rotating the password invalidates the oldest one. Microsoft recommends rotating the krbtgt password at least every 180 days, and immediately after any suspected domain compromise.",
     "cwe": [
       "CWE-324"
     ],
@@ -935,7 +935,7 @@
       "auxiliary/admin/kerberos/forge_ticket"
     ],
     "kev": true,
-    "remediation_brief": "Rotate the krbtgt password using the Microsoft krbtgt reset script or manually via PowerShell (Reset-KrbtgtPassword). IMPORTANT: The krbtgt password must be reset TWICE (with a sufficient interval between resets, at least equal to the maximum ticket lifetime \u2014 typically 10 hours) to invalidate all existing TGTs. Schedule regular rotation every 180 days. After a suspected compromise, reset immediately (twice).",
+    "remediation_brief": "Rotate the krbtgt password using the Microsoft krbtgt reset script or manually via PowerShell (Reset-KrbtgtPassword). IMPORTANT: The krbtgt password must be reset TWICE (with a sufficient interval between resets, at least equal to the maximum ticket lifetime — typically 10 hours) to invalidate all existing TGTs. Schedule regular rotation every 180 days. After a suspected compromise, reset immediately (twice).",
     "remediation_component": "Access Control",
     "remediation_category": "Active Directory",
     "remediation_effort": "Moderate",
@@ -955,7 +955,7 @@
     ],
     "risk": "LOW",
     "description": "Domain user accounts were found that have not logged in for an extended period (90+ days) and are still enabled. Stale accounts represent dormant attack surface that attackers can target without triggering alerts tied to active users.",
-    "impact": "Stale accounts are attractive targets for attackers because their compromise is less likely to be noticed \u2014 no legitimate user will report unexpected activity. These accounts may retain their original (potentially weak) passwords, group memberships, and access permissions. If any stale account has privileged access, it presents an unmonitored path to escalation.",
+    "impact": "Stale accounts are attractive targets for attackers because their compromise is less likely to be noticed — no legitimate user will report unexpected activity. These accounts may retain their original (potentially weak) passwords, group memberships, and access permissions. If any stale account has privileged access, it presents an unmonitored path to escalation.",
     "cwe": [
       "CWE-672"
     ],
@@ -1762,7 +1762,7 @@
     ],
     "risk": "CRITICAL",
     "description": "The Certificate Authority has the EDITF_ATTRIBUTESUBJECTALTNAME2 flag enabled. This CA-level configuration allows ANY certificate requester to specify an arbitrary Subject Alternative Name (SAN) in their request, regardless of template settings. This effectively makes every authentication template on this CA vulnerable to ESC1.",
-    "impact": "With this flag enabled, any domain user who can enroll in any template with an authentication EKU can specify an arbitrary SAN, impersonating any user in the domain including Domain Admins. This is a CA-wide misconfiguration that bypasses per-template SAN controls \u2014 fixing individual templates does not mitigate this issue. A single CA with this flag compromises the entire domain.",
+    "impact": "With this flag enabled, any domain user who can enroll in any template with an authentication EKU can specify an arbitrary SAN, impersonating any user in the domain including Domain Admins. This is a CA-wide misconfiguration that bypasses per-template SAN controls — fixing individual templates does not mitigate this issue. A single CA with this flag compromises the entire domain.",
     "cwe": [
       "CWE-295"
     ],
@@ -1837,7 +1837,7 @@
       "auxiliary/admin/dcerpc/icpr_cert"
     ],
     "kev": false,
-    "remediation_brief": "Disable the EDITF_ATTRIBUTESUBJECTALTNAME2 flag on the CA: certutil -config \"CA\\CAName\" -setreg policy\\EditFlags -EDITF_ATTRIBUTESUBJECTALTNAME2. Restart the CA service: net stop certsvc && net start certsvc. Verify: certutil -config \"CA\\CAName\" -getreg policy\\EditFlags \u2014 the output should NOT include EDITF_ATTRIBUTESUBJECTALTNAME2. After disabling, audit all recently issued certificates for suspicious SAN values.",
+    "remediation_brief": "Disable the EDITF_ATTRIBUTESUBJECTALTNAME2 flag on the CA: certutil -config \"CA\\CAName\" -setreg policy\\EditFlags -EDITF_ATTRIBUTESUBJECTALTNAME2. Restart the CA service: net stop certsvc && net start certsvc. Verify: certutil -config \"CA\\CAName\" -getreg policy\\EditFlags — the output should NOT include EDITF_ATTRIBUTESUBJECTALTNAME2. After disabling, audit all recently issued certificates for suspicious SAN values.",
     "remediation_component": "Configuration",
     "remediation_category": "Active Directory",
     "remediation_effort": "Easy",
@@ -3445,7 +3445,7 @@
     ],
     "risk": "INFO",
     "description": "Windows Credential Manager (Vault) contains stored credential entries. These may include web credentials, Windows credentials for network shares, and application-specific credentials protected by DPAPI.",
-    "impact": "While Credential Manager entries are protected by DPAPI (tied to the user's logon session), they can be decrypted by any process running as that user. If an attacker gains user-level access, they can extract all Vault credentials using tools like mimikatz or built-in vaultcmd commands. This finding is informational \u2014 the presence of stored credentials is expected behavior.",
+    "impact": "While Credential Manager entries are protected by DPAPI (tied to the user's logon session), they can be decrypted by any process running as that user. If an attacker gains user-level access, they can extract all Vault credentials using tools like mimikatz or built-in vaultcmd commands. This finding is informational — the presence of stored credentials is expected behavior.",
     "cwe": [
       "CWE-522"
     ],
@@ -3841,7 +3841,7 @@
       "dredge"
     ],
     "risk": "HIGH",
-    "description": "{\u2026} physical disk(s) are reporting a non-healthy status. This may indicate imminent disk failure or an already-failed drive in a redundant array.",
+    "description": "{…} physical disk(s) are reporting a non-healthy status. This may indicate imminent disk failure or an already-failed drive in a redundant array.",
     "impact": "A degraded physical disk can lead to data loss if a second disk in the same redundancy group fails. In non-redundant configurations, a single disk failure results in immediate data loss.",
     "cwe": [],
     "cve_examples": [],
@@ -3889,7 +3889,7 @@
       "dredge"
     ],
     "risk": "CRITICAL",
-    "description": "{\u2026} storage pool(s) are in a degraded or unhealthy state. This typically means one or more physical disks in the pool have failed or been removed.",
+    "description": "{…} storage pool(s) are in a degraded or unhealthy state. This typically means one or more physical disks in the pool have failed or been removed.",
     "impact": "A degraded storage pool is operating with reduced or no fault tolerance. Depending on the resiliency setting, one additional disk failure could cause complete data loss for volumes in this pool.",
     "cwe": [],
     "cve_examples": [],
@@ -3938,7 +3938,7 @@
       "dredge"
     ],
     "risk": "HIGH",
-    "description": "{\u2026} virtual disk(s) are reporting a degraded or unhealthy status. Virtual disks in Storage Spaces represent the logical volumes built on top of storage pools.",
+    "description": "{…} virtual disk(s) are reporting a degraded or unhealthy status. Virtual disks in Storage Spaces represent the logical volumes built on top of storage pools.",
     "impact": "A degraded virtual disk means the resiliency layer is compromised. For Parity volumes, one disk failure is tolerable but a second failure causes data loss. For Mirror volumes, tolerance depends on the number of data copies configured.",
     "cwe": [],
     "cve_examples": [],
@@ -4022,7 +4022,7 @@
       "dredge"
     ],
     "risk": "HIGH",
-    "description": "{\u2026} drive(s) have less than 5% free space remaining. Critically low disk space can cause system instability, service failures, and inability to write logs or temporary files.",
+    "description": "{…} drive(s) have less than 5% free space remaining. Critically low disk space can cause system instability, service failures, and inability to write logs or temporary files.",
     "impact": "When a volume runs out of space, services crash, databases corrupt, event logging stops (destroying the audit trail), and the system may become unresponsive. Attackers can intentionally fill disks to disable logging.",
     "cwe": [],
     "cve_examples": [],
@@ -4064,7 +4064,7 @@
       "dredge"
     ],
     "risk": "MEDIUM",
-    "description": "{\u2026} drive(s) have between 5\u201315% free space remaining. Low disk space is a precursor to service disruption.",
+    "description": "{…} drive(s) have between 5–15% free space remaining. Low disk space is a precursor to service disruption.",
     "impact": "Drives approaching capacity may cause performance degradation, application errors, and eventually the same critical failures seen when space is exhausted. Proactive monitoring prevents unplanned outages.",
     "cwe": [],
     "cve_examples": [],
@@ -4103,7 +4103,7 @@
       "dredge"
     ],
     "risk": "HIGH",
-    "description": "{\u2026} physical disk(s) are reporting a predictive failure, error, or degraded status via WMI. This indicates the drive's self-monitoring (SMART) has detected conditions that precede failure.",
+    "description": "{…} physical disk(s) are reporting a predictive failure, error, or degraded status via WMI. This indicates the drive's self-monitoring (SMART) has detected conditions that precede failure.",
     "impact": "A predictive failure warning means the disk's firmware has determined that failure is likely based on internal diagnostics. Continued use risks sudden data loss.",
     "cwe": [],
     "cve_examples": [],
@@ -4145,7 +4145,7 @@
       "dredge"
     ],
     "risk": "MEDIUM",
-    "description": "{\u2026} storage/RAID controller(s) are reporting a non-OK status. Controller issues can affect all disks managed by that controller.",
+    "description": "{…} storage/RAID controller(s) are reporting a non-OK status. Controller issues can affect all disks managed by that controller.",
     "impact": "A failing RAID controller can cause data corruption, array degradation, or complete loss of access to all disks behind it. Controller failures are often harder to recover from than individual disk failures.",
     "cwe": [],
     "cve_examples": [],
@@ -4187,7 +4187,7 @@
       "dredge"
     ],
     "risk": "CRITICAL",
-    "description": "One or more storage pools are degraded and the virtual disks within them have exhausted their fault tolerance. {\u2026} volume(s) are now running with ZERO remaining redundancy \u2014 one additional disk failure will cause data loss.",
+    "description": "One or more storage pools are degraded and the virtual disks within them have exhausted their fault tolerance. {…} volume(s) are now running with ZERO remaining redundancy — one additional disk failure will cause data loss.",
     "impact": "The storage array has already lost a disk and is operating in a degraded state with no remaining fault tolerance. If another disk in the same pool fails before the array is rebuilt, all data on the affected volume(s) will be permanently lost. This is an emergency.",
     "cwe": [],
     "cve_examples": [],
@@ -4237,7 +4237,7 @@
       "dredge"
     ],
     "risk": "CRITICAL",
-    "description": "{\u2026} hardware RAID virtual drive(s) are in a non-optimal state as reported by {\u2026}. This typically means one or more member disks have failed.",
+    "description": "{…} hardware RAID virtual drive(s) are in a non-optimal state as reported by {…}. This typically means one or more member disks have failed.",
     "impact": "A degraded hardware RAID array is operating with reduced fault tolerance. Depending on the RAID level, one additional disk failure may cause total data loss for the array.",
     "cwe": [],
     "cve_examples": [],
@@ -4270,7 +4270,7 @@
     "searchsploit_terms": [],
     "metasploit_modules": [],
     "kev": false,
-    "remediation_brief": "Replace the failed disk(s) immediately and initiate a rebuild using the controller CLI ({\u2026}). Do not power down the server until replacement disks are installed. Verify backups are current.",
+    "remediation_brief": "Replace the failed disk(s) immediately and initiate a rebuild using the controller CLI ({…}). Do not power down the server until replacement disks are installed. Verify backups are current.",
     "remediation_component": "Infrastructure",
     "remediation_category": "",
     "remediation_effort": "Major",
@@ -4286,7 +4286,7 @@
       "dredge"
     ],
     "risk": "HIGH",
-    "description": "{\u2026} critical disk or storage error event(s) found in the Windows System event log (last 30 days). These indicate active disk I/O failures, NTFS corruption, RAID controller errors, or storage subsystem faults.",
+    "description": "{…} critical disk or storage error event(s) found in the Windows System event log (last 30 days). These indicate active disk I/O failures, NTFS corruption, RAID controller errors, or storage subsystem faults.",
     "impact": "Disk-level event log errors are the earliest indicator of imminent drive failure, filesystem corruption, or RAID degradation. Ignoring these leads to data loss, silent corruption, or unplanned downtime.",
     "cwe": [],
     "cve_examples": [],
@@ -4329,7 +4329,7 @@
       "dredge"
     ],
     "risk": "MEDIUM",
-    "description": "{\u2026} disk or storage warning event(s) found in the Windows System event log (last 30 days). These may indicate early signs of disk degradation or intermittent I/O issues.",
+    "description": "{…} disk or storage warning event(s) found in the Windows System event log (last 30 days). These may indicate early signs of disk degradation or intermittent I/O issues.",
     "impact": "Storage warnings often precede more serious errors. Monitoring and acting on warnings prevents unplanned outages.",
     "cwe": [],
     "cve_examples": [],
@@ -7244,7 +7244,7 @@
     ],
     "metasploit_modules": [],
     "kev": false,
-    "remediation_brief": "Enforce Constrained Language Mode via WDAC/AppLocker code integrity policies (the most robust method \u2014 CLM activates automatically when UMCI is enforced). Alternatively, set the __PSLockdownPolicy environment variable to 4 (system-wide), though this is less robust than WDAC enforcement. Test with administrative scripts first \u2014 CLM restricts .NET and COM access that some admin scripts require.",
+    "remediation_brief": "Enforce Constrained Language Mode via WDAC/AppLocker code integrity policies (the most robust method — CLM activates automatically when UMCI is enforced). Alternatively, set the __PSLockdownPolicy environment variable to 4 (system-wide), though this is less robust than WDAC enforcement. Test with administrative scripts first — CLM restricts .NET and COM access that some admin scripts require.",
     "remediation_component": "Configuration",
     "remediation_category": "Endpoint Security",
     "remediation_effort": "Significant",
@@ -8987,7 +8987,7 @@
       "dredge"
     ],
     "risk": "LOW",
-    "description": "GPU adapter '{\u2026}' is reporting a non-OK status: {\u2026}. This may indicate a driver issue or hardware problem.",
+    "description": "GPU adapter '{…}' is reporting a non-OK status: {…}. This may indicate a driver issue or hardware problem.",
     "impact": "A malfunctioning GPU can indicate driver incompatibility or hardware degradation. On servers, unexpected GPU presence may indicate unauthorized cryptocurrency mining hardware.",
     "cwe": [],
     "cve_examples": [],
@@ -9026,7 +9026,7 @@
       "dredge"
     ],
     "risk": "MEDIUM",
-    "description": "{\u2026} USB mass storage device(s) detected on this server. USB storage devices on servers can be used for unauthorized data exfiltration.",
+    "description": "{…} USB mass storage device(s) detected on this server. USB storage devices on servers can be used for unauthorized data exfiltration.",
     "impact": "USB storage devices on production servers are a data loss prevention risk. They can be used to exfiltrate sensitive data or introduce malware. Most security frameworks require USB storage to be disabled on servers.",
     "cwe": [],
     "cve_examples": [],
@@ -9076,7 +9076,7 @@
       "dredge"
     ],
     "risk": "LOW",
-    "description": "This server has {\u2026} GB of non-ECC memory across {\u2026} module(s). ECC memory detects and corrects single-bit errors that can cause data corruption.",
+    "description": "This server has {…} GB of non-ECC memory across {…} module(s). ECC memory detects and corrects single-bit errors that can cause data corruption.",
     "impact": "Without ECC memory, single-bit memory errors go undetected and can corrupt data in transit, in databases, or in filesystem caches. This is especially important for servers handling critical data or running for extended periods.",
     "cwe": [],
     "cve_examples": [],
@@ -9481,7 +9481,7 @@
     ],
     "risk": "HIGH",
     "description": "Active WMI event subscriptions (EventFilter + EventConsumer + FilterToConsumerBinding) were found on this system. WMI subscriptions execute automatically in response to system events and survive reboots, making them a powerful persistence mechanism.",
-    "impact": "WMI event subscriptions run with SYSTEM privileges and are difficult to detect through standard monitoring. An attacker can use them to execute malicious scripts or binaries when specific events occur (user logon, process creation, time-based triggers). WMI persistence is used by APT groups and is notoriously resistant to removal \u2014 it survives reinstallation of applications and many cleanup procedures.",
+    "impact": "WMI event subscriptions run with SYSTEM privileges and are difficult to detect through standard monitoring. An attacker can use them to execute malicious scripts or binaries when specific events occur (user logon, process creation, time-based triggers). WMI persistence is used by APT groups and is notoriously resistant to removal — it survives reinstallation of applications and many cleanup procedures.",
     "cwe": [
       "CWE-506"
     ],
@@ -9647,7 +9647,7 @@
       "dredge"
     ],
     "risk": "HIGH",
-    "description": "The AppInit_DLLs registry value is configured with one or more DLL paths. Windows loads any DLL listed in AppInit_DLLs into every process that loads user32.dll \u2014 which includes virtually all GUI applications. This mechanism is a well-known persistence and injection technique.",
+    "description": "The AppInit_DLLs registry value is configured with one or more DLL paths. Windows loads any DLL listed in AppInit_DLLs into every process that loads user32.dll — which includes virtually all GUI applications. This mechanism is a well-known persistence and injection technique.",
     "impact": "DLLs specified in AppInit_DLLs are loaded into every GUI process on the system, providing system-wide code injection. An attacker can use this for keylogging, credential interception, API hooking, or persistent backdoor access. The injected DLL runs with the privileges of each host process, potentially including SYSTEM-level services.",
     "cwe": [
       "CWE-427"
@@ -9802,7 +9802,7 @@
       "exploit/windows/local/registry_persistence"
     ],
     "kev": false,
-    "remediation_brief": "Audit IFEO registry entries: reg query \"HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\" /s /v Debugger. Remove any unauthorized Debugger values. Deploy Sysmon with registry monitoring (Event IDs 12-14) targeting IFEO keys. Legitimate IFEO uses include application compatibility shims \u2014 verify with the application vendor before removing.",
+    "remediation_brief": "Audit IFEO registry entries: reg query \"HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\" /s /v Debugger. Remove any unauthorized Debugger values. Deploy Sysmon with registry monitoring (Event IDs 12-14) targeting IFEO keys. Legitimate IFEO uses include application compatibility shims — verify with the application vendor before removing.",
     "remediation_component": "Configuration",
     "remediation_category": "Endpoint Security",
     "remediation_effort": "Easy",
@@ -9823,7 +9823,7 @@
     ],
     "risk": "CRITICAL",
     "description": "One or more Windows accessibility feature binaries (sethc.exe, utilman.exe, osk.exe, narrator.exe, magnify.exe, DisplaySwitch.exe) have been modified or replaced. The modification timestamp does not align with the OS installation date or last Windows Update, indicating potential tampering.",
-    "impact": "Replacing accessibility binaries with cmd.exe or a backdoor is a classic persistence technique that provides SYSTEM-level command prompt access from the Windows login screen \u2014 before any user has authenticated. An attacker can press Shift five times (sethc.exe), Win+U (utilman.exe), or similar shortcuts to trigger the backdoor. This survives reboots, user password changes, and most remediation attempts short of restoring the original binaries.",
+    "impact": "Replacing accessibility binaries with cmd.exe or a backdoor is a classic persistence technique that provides SYSTEM-level command prompt access from the Windows login screen — before any user has authenticated. An attacker can press Shift five times (sethc.exe), Win+U (utilman.exe), or similar shortcuts to trigger the backdoor. This survives reboots, user password changes, and most remediation attempts short of restoring the original binaries.",
     "cwe": [
       "CWE-506"
     ],
@@ -9897,7 +9897,7 @@
       "post/windows/manage/sticky_keys"
     ],
     "kev": false,
-    "remediation_brief": "Restore original accessibility binaries from a known-good source or Windows installation media: sfc /scannow or DISM /Online /Cleanup-Image /RestoreHealth. Verify file hashes against Microsoft published hashes. Investigate as a potential compromise \u2014 this finding indicates the system may have been backdoored. Deploy file integrity monitoring on %SystemRoot%\\System32\\sethc.exe, utilman.exe, osk.exe, narrator.exe, magnify.exe, DisplaySwitch.exe.",
+    "remediation_brief": "Restore original accessibility binaries from a known-good source or Windows installation media: sfc /scannow or DISM /Online /Cleanup-Image /RestoreHealth. Verify file hashes against Microsoft published hashes. Investigate as a potential compromise — this finding indicates the system may have been backdoored. Deploy file integrity monitoring on %SystemRoot%\\System32\\sethc.exe, utilman.exe, osk.exe, narrator.exe, magnify.exe, DisplaySwitch.exe.",
     "remediation_component": "Application",
     "remediation_category": "Endpoint Security",
     "remediation_effort": "Easy",
@@ -9917,7 +9917,7 @@
     ],
     "risk": "MEDIUM",
     "description": "Custom print monitor DLLs were found registered in the system. Print monitors are loaded by the Print Spooler service (spoolsv.exe) which runs as SYSTEM. An unauthorized print monitor DLL provides persistent, SYSTEM-level code execution.",
-    "impact": "Print monitor DLLs are loaded by the spoolsv.exe service at startup and run with SYSTEM privileges. An attacker who registers a malicious DLL as a print monitor achieves persistence that survives reboots and is difficult to detect \u2014 the DLL appears as a legitimate print subsystem component. This technique is used by APT groups for long-term persistence.",
+    "impact": "Print monitor DLLs are loaded by the spoolsv.exe service at startup and run with SYSTEM privileges. An attacker who registers a malicious DLL as a print monitor achieves persistence that survives reboots and is difficult to detect — the DLL appears as a legitimate print subsystem component. This technique is used by APT groups for long-term persistence.",
     "cwe": [
       "CWE-427"
     ],
@@ -10157,7 +10157,7 @@
     ],
     "risk": "HIGH",
     "description": "The AlwaysInstallElevated policy is enabled in both HKLM and HKCU registry hives. This Windows Installer policy allows any user to install MSI packages with SYSTEM-level privileges, regardless of the user's actual privilege level.",
-    "impact": "Any standard user can create a malicious MSI package (e.g., using msfvenom) and install it with SYSTEM privileges. This is a trivial, reliable privilege escalation path that requires no exploitation of software vulnerabilities \u2014 only the misconfiguration itself. Tools like PowerUp, WinPEAS, and Metasploit all check for and exploit this setting.",
+    "impact": "Any standard user can create a malicious MSI package (e.g., using msfvenom) and install it with SYSTEM privileges. This is a trivial, reliable privilege escalation path that requires no exploitation of software vulnerabilities — only the misconfiguration itself. Tools like PowerUp, WinPEAS, and Metasploit all check for and exploit this setting.",
     "cwe": [
       "CWE-269"
     ],
@@ -13735,7 +13735,7 @@
     "title": "Monitoring: Sysmon Configuration Incomplete",
     "risk": "MEDIUM",
     "description": "Sysmon is installed but critical event categories are not present in the active configuration.",
-    "impact": "Sysmon is installed but not logging critical event categories needed for threat detection. Missing categories mean gaps in visibility for process creation, network connections, remote thread injection, or registry modifications \u2014 core telemetry for detecting adversary tradecraft."
+    "impact": "Sysmon is installed but not logging critical event categories needed for threat detection. Missing categories mean gaps in visibility for process creation, network connections, remote thread injection, or registry modifications — core telemetry for detecting adversary tradecraft."
   },
   {
     "id": "DR-USR-001",
@@ -14204,5 +14204,1521 @@
     "validation_tools": [
       "dredge"
     ]
+  },
+  {
+    "id": "DR-LNX-001",
+    "title": "Operating System: Unsupported Release",
+    "aliases": [],
+    "source_tools": [
+      "dredge"
+    ],
+    "risk": "HIGH",
+    "description": "The host runs a Linux release past its end of security support, receiving no further patches.",
+    "impact": "Unsupported releases accumulate unpatched, publicly-exploitable vulnerabilities with no vendor fix path.",
+    "cwe": [
+      "CWE-1104"
+    ],
+    "cve_examples": [],
+    "cvss_v3_base": 7.5,
+    "cvss_vector": "",
+    "nessus_plugin_ids": [],
+    "qualys_qids": [],
+    "owasp_web": "",
+    "owasp_api": "",
+    "nist_csf2": [
+      "ID.AM-2",
+      "PR.IP-12"
+    ],
+    "nist_800_53": [],
+    "nist_800_171": [],
+    "pci_dss_4": [],
+    "iso_27001": [],
+    "iso_27002": [],
+    "soc2": [],
+    "hitrust": [],
+    "gdpr": [],
+    "mitre_attack": [],
+    "searchsploit_terms": [],
+    "metasploit_modules": [],
+    "kev": false,
+    "remediation_brief": "Upgrade to a supported release, or enrol in extended security maintenance (Debian LTS / Ubuntu Pro ESM) and isolate the host.",
+    "remediation_component": "Operating System",
+    "remediation_category": "Linux Endpoint Hardening",
+    "remediation_effort": "",
+    "validation_tools": []
+  },
+  {
+    "id": "DR-LNX-002",
+    "title": "Operating System: Release Identified",
+    "aliases": [],
+    "source_tools": [
+      "dredge"
+    ],
+    "risk": "INFO",
+    "description": "Identifies the Linux distribution and release, and its security-support horizon.",
+    "impact": "Informational inventory used for lifecycle and patch planning.",
+    "cwe": [],
+    "cve_examples": [],
+    "cvss_v3_base": null,
+    "cvss_vector": "",
+    "nessus_plugin_ids": [],
+    "qualys_qids": [],
+    "owasp_web": "",
+    "owasp_api": "",
+    "nist_csf2": [
+      "ID.AM-2"
+    ],
+    "nist_800_53": [],
+    "nist_800_171": [],
+    "pci_dss_4": [],
+    "iso_27001": [],
+    "iso_27002": [],
+    "soc2": [],
+    "hitrust": [],
+    "gdpr": [],
+    "mitre_attack": [],
+    "searchsploit_terms": [],
+    "metasploit_modules": [],
+    "kev": false,
+    "remediation_brief": "Track the support end date and plan the upgrade before it is reached.",
+    "remediation_component": "Operating System",
+    "remediation_category": "Linux Endpoint Hardening",
+    "remediation_effort": "",
+    "validation_tools": []
+  },
+  {
+    "id": "DR-LNX-003",
+    "title": "Patch Management: Pending Security Updates",
+    "aliases": [],
+    "source_tools": [
+      "dredge"
+    ],
+    "risk": "HIGH",
+    "description": "One or more security updates are available but not installed.",
+    "impact": "Unpatched packages with known CVEs are a primary remote and local compromise vector.",
+    "cwe": [
+      "CWE-1104"
+    ],
+    "cve_examples": [],
+    "cvss_v3_base": 7.5,
+    "cvss_vector": "",
+    "nessus_plugin_ids": [],
+    "qualys_qids": [],
+    "owasp_web": "",
+    "owasp_api": "",
+    "nist_csf2": [
+      "ID.RA-1",
+      "PR.IP-12"
+    ],
+    "nist_800_53": [],
+    "nist_800_171": [],
+    "pci_dss_4": [],
+    "iso_27001": [],
+    "iso_27002": [],
+    "soc2": [],
+    "hitrust": [],
+    "gdpr": [],
+    "mitre_attack": [],
+    "searchsploit_terms": [],
+    "metasploit_modules": [],
+    "kev": false,
+    "remediation_brief": "Apply pending security updates and establish a regular patch cadence.",
+    "remediation_component": "Patch Management",
+    "remediation_category": "Linux Endpoint Hardening",
+    "remediation_effort": "",
+    "validation_tools": []
+  },
+  {
+    "id": "DR-LNX-004",
+    "title": "Patch Management: Automatic Security Updates Disabled",
+    "aliases": [],
+    "source_tools": [
+      "dredge"
+    ],
+    "risk": "LOW",
+    "description": "Unattended-upgrades is not enabled, so security updates are not applied automatically.",
+    "impact": "Hosts without automated patching stay exposed to already-patched vulnerabilities for longer.",
+    "cwe": [
+      "CWE-1104"
+    ],
+    "cve_examples": [],
+    "cvss_v3_base": null,
+    "cvss_vector": "",
+    "nessus_plugin_ids": [],
+    "qualys_qids": [],
+    "owasp_web": "",
+    "owasp_api": "",
+    "nist_csf2": [
+      "PR.IP-12"
+    ],
+    "nist_800_53": [],
+    "nist_800_171": [],
+    "pci_dss_4": [],
+    "iso_27001": [],
+    "iso_27002": [],
+    "soc2": [],
+    "hitrust": [],
+    "gdpr": [],
+    "mitre_attack": [],
+    "searchsploit_terms": [],
+    "metasploit_modules": [],
+    "kev": false,
+    "remediation_brief": "Install and enable unattended-upgrades for the security pocket.",
+    "remediation_component": "Patch Management",
+    "remediation_category": "Linux Endpoint Hardening",
+    "remediation_effort": "",
+    "validation_tools": []
+  },
+  {
+    "id": "DR-LNX-005",
+    "title": "Logging: Time Synchronisation Not Active",
+    "aliases": [],
+    "source_tools": [
+      "dredge"
+    ],
+    "risk": "LOW",
+    "description": "No active time-synchronisation service (chrony/systemd-timesyncd/ntp) was detected.",
+    "impact": "Clock drift undermines log correlation, certificate validation and token/ticket lifetimes.",
+    "cwe": [
+      "CWE-778"
+    ],
+    "cve_examples": [],
+    "cvss_v3_base": null,
+    "cvss_vector": "",
+    "nessus_plugin_ids": [],
+    "qualys_qids": [],
+    "owasp_web": "",
+    "owasp_api": "",
+    "nist_csf2": [
+      "PR.PT-1"
+    ],
+    "nist_800_53": [],
+    "nist_800_171": [],
+    "pci_dss_4": [],
+    "iso_27001": [],
+    "iso_27002": [],
+    "soc2": [],
+    "hitrust": [],
+    "gdpr": [],
+    "mitre_attack": [],
+    "searchsploit_terms": [],
+    "metasploit_modules": [],
+    "kev": false,
+    "remediation_brief": "Enable a time-sync service pointing at an authorised NTP source.",
+    "remediation_component": "Logging",
+    "remediation_category": "Linux Endpoint Hardening",
+    "remediation_effort": "",
+    "validation_tools": []
+  },
+  {
+    "id": "DR-LNX-006",
+    "title": "Logging: No Persistent System Logging",
+    "aliases": [],
+    "source_tools": [
+      "dredge"
+    ],
+    "risk": "MEDIUM",
+    "description": "Neither rsyslog nor persistent journald storage is active; logs do not survive reboot.",
+    "impact": "Without durable logs, post-incident investigation and tamper detection are not possible.",
+    "cwe": [
+      "CWE-778"
+    ],
+    "cve_examples": [],
+    "cvss_v3_base": 5.3,
+    "cvss_vector": "",
+    "nessus_plugin_ids": [],
+    "qualys_qids": [],
+    "owasp_web": "",
+    "owasp_api": "",
+    "nist_csf2": [
+      "PR.PT-1",
+      "DE.CM-1"
+    ],
+    "nist_800_53": [],
+    "nist_800_171": [],
+    "pci_dss_4": [],
+    "iso_27001": [],
+    "iso_27002": [],
+    "soc2": [],
+    "hitrust": [],
+    "gdpr": [],
+    "mitre_attack": [],
+    "searchsploit_terms": [],
+    "metasploit_modules": [],
+    "kev": false,
+    "remediation_brief": "Enable rsyslog or set journald Storage=persistent.",
+    "remediation_component": "Logging",
+    "remediation_category": "Linux Endpoint Hardening",
+    "remediation_effort": "",
+    "validation_tools": []
+  },
+  {
+    "id": "DR-LNX-007",
+    "title": "Logging: Audit Daemon Not Installed",
+    "aliases": [],
+    "source_tools": [
+      "dredge"
+    ],
+    "risk": "LOW",
+    "description": "The Linux audit daemon (auditd) is not installed.",
+    "impact": "auditd is the authoritative record of privileged actions and security-relevant syscalls required by CIS/STIG.",
+    "cwe": [
+      "CWE-778"
+    ],
+    "cve_examples": [],
+    "cvss_v3_base": null,
+    "cvss_vector": "",
+    "nessus_plugin_ids": [],
+    "qualys_qids": [],
+    "owasp_web": "",
+    "owasp_api": "",
+    "nist_csf2": [
+      "DE.CM-1"
+    ],
+    "nist_800_53": [],
+    "nist_800_171": [],
+    "pci_dss_4": [],
+    "iso_27001": [],
+    "iso_27002": [],
+    "soc2": [],
+    "hitrust": [],
+    "gdpr": [],
+    "mitre_attack": [],
+    "searchsploit_terms": [],
+    "metasploit_modules": [],
+    "kev": false,
+    "remediation_brief": "Install and enable auditd with a compliance audit ruleset.",
+    "remediation_component": "Logging",
+    "remediation_category": "Linux Endpoint Hardening",
+    "remediation_effort": "",
+    "validation_tools": []
+  },
+  {
+    "id": "DR-LNX-008",
+    "title": "Logging: Audit Daemon Not Running",
+    "aliases": [],
+    "source_tools": [
+      "dredge"
+    ],
+    "risk": "LOW",
+    "description": "auditd is installed but not active, so no audit events are recorded.",
+    "impact": "An installed-but-stopped audit daemon leaves a gap in the audit trail.",
+    "cwe": [
+      "CWE-778"
+    ],
+    "cve_examples": [],
+    "cvss_v3_base": null,
+    "cvss_vector": "",
+    "nessus_plugin_ids": [],
+    "qualys_qids": [],
+    "owasp_web": "",
+    "owasp_api": "",
+    "nist_csf2": [
+      "DE.CM-1"
+    ],
+    "nist_800_53": [],
+    "nist_800_171": [],
+    "pci_dss_4": [],
+    "iso_27001": [],
+    "iso_27002": [],
+    "soc2": [],
+    "hitrust": [],
+    "gdpr": [],
+    "mitre_attack": [],
+    "searchsploit_terms": [],
+    "metasploit_modules": [],
+    "kev": false,
+    "remediation_brief": "Enable and start auditd.",
+    "remediation_component": "Logging",
+    "remediation_category": "Linux Endpoint Hardening",
+    "remediation_effort": "",
+    "validation_tools": []
+  },
+  {
+    "id": "DR-LNX-010",
+    "title": "Authentication: Multiple UID 0 Accounts",
+    "aliases": [],
+    "source_tools": [
+      "dredge"
+    ],
+    "risk": "HIGH",
+    "description": "An account other than root has UID 0 (root-equivalent).",
+    "impact": "Extra UID 0 accounts are a common backdoor, are root-equivalent, and defeat accountability.",
+    "cwe": [
+      "CWE-284"
+    ],
+    "cve_examples": [],
+    "cvss_v3_base": 7.8,
+    "cvss_vector": "",
+    "nessus_plugin_ids": [],
+    "qualys_qids": [],
+    "owasp_web": "",
+    "owasp_api": "",
+    "nist_csf2": [
+      "PR.AC-4"
+    ],
+    "nist_800_53": [],
+    "nist_800_171": [],
+    "pci_dss_4": [],
+    "iso_27001": [],
+    "iso_27002": [],
+    "soc2": [],
+    "hitrust": [],
+    "gdpr": [],
+    "mitre_attack": [],
+    "searchsploit_terms": [],
+    "metasploit_modules": [],
+    "kev": false,
+    "remediation_brief": "Remove or re-number non-root UID 0 accounts; grant admin access via sudo.",
+    "remediation_component": "User Accounts",
+    "remediation_category": "Linux Endpoint Hardening",
+    "remediation_effort": "",
+    "validation_tools": []
+  },
+  {
+    "id": "DR-LNX-011",
+    "title": "Authentication: Account With Empty Password",
+    "aliases": [],
+    "source_tools": [
+      "dredge"
+    ],
+    "risk": "CRITICAL",
+    "description": "An account has an empty password hash in /etc/shadow.",
+    "impact": "Empty passwords permit login with no credential — a trivial local or remote full compromise.",
+    "cwe": [
+      "CWE-258"
+    ],
+    "cve_examples": [],
+    "cvss_v3_base": 9.8,
+    "cvss_vector": "",
+    "nessus_plugin_ids": [],
+    "qualys_qids": [],
+    "owasp_web": "",
+    "owasp_api": "",
+    "nist_csf2": [
+      "PR.AC-1"
+    ],
+    "nist_800_53": [],
+    "nist_800_171": [],
+    "pci_dss_4": [],
+    "iso_27001": [],
+    "iso_27002": [],
+    "soc2": [],
+    "hitrust": [],
+    "gdpr": [],
+    "mitre_attack": [],
+    "searchsploit_terms": [],
+    "metasploit_modules": [],
+    "kev": false,
+    "remediation_brief": "Lock or set a strong password on the account and audit how it was created.",
+    "remediation_component": "User Accounts",
+    "remediation_category": "Linux Endpoint Hardening",
+    "remediation_effort": "",
+    "validation_tools": []
+  },
+  {
+    "id": "DR-LNX-012",
+    "title": "Privilege Escalation: Passwordless Full sudo",
+    "aliases": [],
+    "source_tools": [
+      "dredge"
+    ],
+    "risk": "HIGH",
+    "description": "sudoers grants a principal passwordless sudo to ALL commands (NOPASSWD:ALL).",
+    "impact": "Any compromise of that principal becomes instant, unauthenticated root.",
+    "cwe": [
+      "CWE-250"
+    ],
+    "cve_examples": [],
+    "cvss_v3_base": 7.8,
+    "cvss_vector": "",
+    "nessus_plugin_ids": [],
+    "qualys_qids": [],
+    "owasp_web": "",
+    "owasp_api": "",
+    "nist_csf2": [
+      "PR.AC-4"
+    ],
+    "nist_800_53": [],
+    "nist_800_171": [],
+    "pci_dss_4": [],
+    "iso_27001": [],
+    "iso_27002": [],
+    "soc2": [],
+    "hitrust": [],
+    "gdpr": [],
+    "mitre_attack": [],
+    "searchsploit_terms": [],
+    "metasploit_modules": [],
+    "kev": false,
+    "remediation_brief": "Require a password for sudo and scope sudoers to the specific commands each role needs.",
+    "remediation_component": "Sudo Configuration",
+    "remediation_category": "Linux Endpoint Hardening",
+    "remediation_effort": "",
+    "validation_tools": []
+  },
+  {
+    "id": "DR-LNX-013",
+    "title": "Privilege Escalation: Passwordless sudo Rule",
+    "aliases": [],
+    "source_tools": [
+      "dredge"
+    ],
+    "risk": "MEDIUM",
+    "description": "A sudoers rule grants passwordless sudo for specific commands.",
+    "impact": "NOPASSWD rules remove re-authentication; an exploitable permitted command can lead to escalation.",
+    "cwe": [
+      "CWE-250"
+    ],
+    "cve_examples": [],
+    "cvss_v3_base": 6.7,
+    "cvss_vector": "",
+    "nessus_plugin_ids": [],
+    "qualys_qids": [],
+    "owasp_web": "",
+    "owasp_api": "",
+    "nist_csf2": [
+      "PR.AC-4"
+    ],
+    "nist_800_53": [],
+    "nist_800_171": [],
+    "pci_dss_4": [],
+    "iso_27001": [],
+    "iso_27002": [],
+    "soc2": [],
+    "hitrust": [],
+    "gdpr": [],
+    "mitre_attack": [],
+    "searchsploit_terms": [],
+    "metasploit_modules": [],
+    "kev": false,
+    "remediation_brief": "Remove NOPASSWD where possible and verify permitted commands cannot spawn a shell.",
+    "remediation_component": "Sudo Configuration",
+    "remediation_category": "Linux Endpoint Hardening",
+    "remediation_effort": "",
+    "validation_tools": []
+  },
+  {
+    "id": "DR-LNX-014",
+    "title": "Authentication: System Account With Login Shell",
+    "aliases": [],
+    "source_tools": [
+      "dredge"
+    ],
+    "risk": "LOW",
+    "description": "A system/service account has an interactive login shell.",
+    "impact": "Service accounts with a shell widen the lateral-movement and persistence surface.",
+    "cwe": [
+      "CWE-284"
+    ],
+    "cve_examples": [],
+    "cvss_v3_base": null,
+    "cvss_vector": "",
+    "nessus_plugin_ids": [],
+    "qualys_qids": [],
+    "owasp_web": "",
+    "owasp_api": "",
+    "nist_csf2": [
+      "PR.AC-4"
+    ],
+    "nist_800_53": [],
+    "nist_800_171": [],
+    "pci_dss_4": [],
+    "iso_27001": [],
+    "iso_27002": [],
+    "soc2": [],
+    "hitrust": [],
+    "gdpr": [],
+    "mitre_attack": [],
+    "searchsploit_terms": [],
+    "metasploit_modules": [],
+    "kev": false,
+    "remediation_brief": "Set the shell of non-login service accounts to /usr/sbin/nologin.",
+    "remediation_component": "User Accounts",
+    "remediation_category": "Linux Endpoint Hardening",
+    "remediation_effort": "",
+    "validation_tools": []
+  },
+  {
+    "id": "DR-LNX-015",
+    "title": "Authentication: Weak Password Expiry Policy",
+    "aliases": [],
+    "source_tools": [
+      "dredge"
+    ],
+    "risk": "LOW",
+    "description": "PASS_MAX_DAYS in /etc/login.defs allows passwords to never expire or expire too slowly.",
+    "impact": "Compromised credentials remain valid indefinitely without an expiry policy.",
+    "cwe": [
+      "CWE-521"
+    ],
+    "cve_examples": [],
+    "cvss_v3_base": null,
+    "cvss_vector": "",
+    "nessus_plugin_ids": [],
+    "qualys_qids": [],
+    "owasp_web": "",
+    "owasp_api": "",
+    "nist_csf2": [
+      "PR.AC-1"
+    ],
+    "nist_800_53": [],
+    "nist_800_171": [],
+    "pci_dss_4": [],
+    "iso_27001": [],
+    "iso_27002": [],
+    "soc2": [],
+    "hitrust": [],
+    "gdpr": [],
+    "mitre_attack": [],
+    "searchsploit_terms": [],
+    "metasploit_modules": [],
+    "kev": false,
+    "remediation_brief": "Set PASS_MAX_DAYS to an organisation-appropriate maximum.",
+    "remediation_component": "Password Policy",
+    "remediation_category": "Linux Endpoint Hardening",
+    "remediation_effort": "",
+    "validation_tools": []
+  },
+  {
+    "id": "DR-LNX-016",
+    "title": "Authentication: Weak Password-Length Requirement",
+    "aliases": [],
+    "source_tools": [
+      "dredge"
+    ],
+    "risk": "LOW",
+    "description": "pam_pwquality minlen is below the commonly recommended minimum of 12.",
+    "impact": "Short minimum password length permits easily brute-forced or guessed credentials.",
+    "cwe": [
+      "CWE-521"
+    ],
+    "cve_examples": [],
+    "cvss_v3_base": null,
+    "cvss_vector": "",
+    "nessus_plugin_ids": [],
+    "qualys_qids": [],
+    "owasp_web": "",
+    "owasp_api": "",
+    "nist_csf2": [
+      "PR.AC-1"
+    ],
+    "nist_800_53": [],
+    "nist_800_171": [],
+    "pci_dss_4": [],
+    "iso_27001": [],
+    "iso_27002": [],
+    "soc2": [],
+    "hitrust": [],
+    "gdpr": [],
+    "mitre_attack": [],
+    "searchsploit_terms": [],
+    "metasploit_modules": [],
+    "kev": false,
+    "remediation_brief": "Raise minlen to at least 12 in /etc/security/pwquality.conf.",
+    "remediation_component": "Password Policy",
+    "remediation_category": "Linux Endpoint Hardening",
+    "remediation_effort": "",
+    "validation_tools": []
+  },
+  {
+    "id": "DR-LNX-017",
+    "title": "Authentication: Sudo Group Membership",
+    "aliases": [],
+    "source_tools": [
+      "dredge"
+    ],
+    "risk": "INFO",
+    "description": "Inventory of sudo/admin group members.",
+    "impact": "Informational list of administrative accounts for review against the authorised-admin list.",
+    "cwe": [],
+    "cve_examples": [],
+    "cvss_v3_base": null,
+    "cvss_vector": "",
+    "nessus_plugin_ids": [],
+    "qualys_qids": [],
+    "owasp_web": "",
+    "owasp_api": "",
+    "nist_csf2": [
+      "PR.AC-4"
+    ],
+    "nist_800_53": [],
+    "nist_800_171": [],
+    "pci_dss_4": [],
+    "iso_27001": [],
+    "iso_27002": [],
+    "soc2": [],
+    "hitrust": [],
+    "gdpr": [],
+    "mitre_attack": [],
+    "searchsploit_terms": [],
+    "metasploit_modules": [],
+    "kev": false,
+    "remediation_brief": "Confirm each member still requires administrative access; remove stale entries.",
+    "remediation_component": "User Accounts",
+    "remediation_category": "Linux Endpoint Hardening",
+    "remediation_effort": "",
+    "validation_tools": []
+  },
+  {
+    "id": "DR-LNX-020",
+    "title": "SSH Hardening: Root Login Permitted",
+    "aliases": [],
+    "source_tools": [
+      "dredge"
+    ],
+    "risk": "HIGH",
+    "description": "sshd PermitRootLogin is 'yes' — direct remote root login is allowed.",
+    "impact": "Direct root login removes accountability and exposes the most privileged account to guessing.",
+    "cwe": [
+      "CWE-284"
+    ],
+    "cve_examples": [],
+    "cvss_v3_base": 7.5,
+    "cvss_vector": "",
+    "nessus_plugin_ids": [],
+    "qualys_qids": [],
+    "owasp_web": "",
+    "owasp_api": "",
+    "nist_csf2": [
+      "PR.AC-4"
+    ],
+    "nist_800_53": [],
+    "nist_800_171": [],
+    "pci_dss_4": [],
+    "iso_27001": [],
+    "iso_27002": [],
+    "soc2": [],
+    "hitrust": [],
+    "gdpr": [],
+    "mitre_attack": [],
+    "searchsploit_terms": [],
+    "metasploit_modules": [],
+    "kev": false,
+    "remediation_brief": "Set PermitRootLogin to no (or prohibit-password for key-only) and restart sshd.",
+    "remediation_component": "SSH Configuration",
+    "remediation_category": "Linux Endpoint Hardening",
+    "remediation_effort": "",
+    "validation_tools": []
+  },
+  {
+    "id": "DR-LNX-021",
+    "title": "SSH Hardening: Password Authentication Enabled",
+    "aliases": [],
+    "source_tools": [
+      "dredge"
+    ],
+    "risk": "MEDIUM",
+    "description": "sshd PasswordAuthentication is 'yes' — SSH accepts password logins.",
+    "impact": "Password auth is susceptible to brute-force and credential-stuffing that key-based auth resists.",
+    "cwe": [
+      "CWE-262"
+    ],
+    "cve_examples": [],
+    "cvss_v3_base": 5.3,
+    "cvss_vector": "",
+    "nessus_plugin_ids": [],
+    "qualys_qids": [],
+    "owasp_web": "",
+    "owasp_api": "",
+    "nist_csf2": [
+      "PR.AC-7"
+    ],
+    "nist_800_53": [],
+    "nist_800_171": [],
+    "pci_dss_4": [],
+    "iso_27001": [],
+    "iso_27002": [],
+    "soc2": [],
+    "hitrust": [],
+    "gdpr": [],
+    "mitre_attack": [],
+    "searchsploit_terms": [],
+    "metasploit_modules": [],
+    "kev": false,
+    "remediation_brief": "Deploy SSH keys and set PasswordAuthentication no.",
+    "remediation_component": "SSH Configuration",
+    "remediation_category": "Linux Endpoint Hardening",
+    "remediation_effort": "",
+    "validation_tools": []
+  },
+  {
+    "id": "DR-LNX-022",
+    "title": "SSH Hardening: Empty Passwords Permitted",
+    "aliases": [],
+    "source_tools": [
+      "dredge"
+    ],
+    "risk": "CRITICAL",
+    "description": "sshd PermitEmptyPasswords is 'yes'.",
+    "impact": "Combined with any empty-password account this is a remote unauthenticated compromise.",
+    "cwe": [
+      "CWE-258"
+    ],
+    "cve_examples": [],
+    "cvss_v3_base": 9.8,
+    "cvss_vector": "",
+    "nessus_plugin_ids": [],
+    "qualys_qids": [],
+    "owasp_web": "",
+    "owasp_api": "",
+    "nist_csf2": [
+      "PR.AC-1"
+    ],
+    "nist_800_53": [],
+    "nist_800_171": [],
+    "pci_dss_4": [],
+    "iso_27001": [],
+    "iso_27002": [],
+    "soc2": [],
+    "hitrust": [],
+    "gdpr": [],
+    "mitre_attack": [],
+    "searchsploit_terms": [],
+    "metasploit_modules": [],
+    "kev": false,
+    "remediation_brief": "Set PermitEmptyPasswords no and restart sshd.",
+    "remediation_component": "SSH Configuration",
+    "remediation_category": "Linux Endpoint Hardening",
+    "remediation_effort": "",
+    "validation_tools": []
+  },
+  {
+    "id": "DR-LNX-023",
+    "title": "SSH Hardening: X11 Forwarding Enabled",
+    "aliases": [],
+    "source_tools": [
+      "dredge"
+    ],
+    "risk": "LOW",
+    "description": "sshd X11Forwarding is 'yes'.",
+    "impact": "X11 forwarding exposes the client X server and can enable keystroke capture from a compromised server.",
+    "cwe": [
+      "CWE-284"
+    ],
+    "cve_examples": [],
+    "cvss_v3_base": null,
+    "cvss_vector": "",
+    "nessus_plugin_ids": [],
+    "qualys_qids": [],
+    "owasp_web": "",
+    "owasp_api": "",
+    "nist_csf2": [
+      "PR.PT-3"
+    ],
+    "nist_800_53": [],
+    "nist_800_171": [],
+    "pci_dss_4": [],
+    "iso_27001": [],
+    "iso_27002": [],
+    "soc2": [],
+    "hitrust": [],
+    "gdpr": [],
+    "mitre_attack": [],
+    "searchsploit_terms": [],
+    "metasploit_modules": [],
+    "kev": false,
+    "remediation_brief": "Set X11Forwarding no unless specifically required.",
+    "remediation_component": "SSH Configuration",
+    "remediation_category": "Linux Endpoint Hardening",
+    "remediation_effort": "",
+    "validation_tools": []
+  },
+  {
+    "id": "DR-LNX-024",
+    "title": "SSH Hardening: High MaxAuthTries",
+    "aliases": [],
+    "source_tools": [
+      "dredge"
+    ],
+    "risk": "LOW",
+    "description": "sshd MaxAuthTries is above the recommended maximum of 4.",
+    "impact": "A high MaxAuthTries allows more password guesses per connection.",
+    "cwe": [
+      "CWE-307"
+    ],
+    "cve_examples": [],
+    "cvss_v3_base": null,
+    "cvss_vector": "",
+    "nessus_plugin_ids": [],
+    "qualys_qids": [],
+    "owasp_web": "",
+    "owasp_api": "",
+    "nist_csf2": [
+      "PR.AC-7"
+    ],
+    "nist_800_53": [],
+    "nist_800_171": [],
+    "pci_dss_4": [],
+    "iso_27001": [],
+    "iso_27002": [],
+    "soc2": [],
+    "hitrust": [],
+    "gdpr": [],
+    "mitre_attack": [],
+    "searchsploit_terms": [],
+    "metasploit_modules": [],
+    "kev": false,
+    "remediation_brief": "Set MaxAuthTries to 4 or fewer.",
+    "remediation_component": "SSH Configuration",
+    "remediation_category": "Linux Endpoint Hardening",
+    "remediation_effort": "",
+    "validation_tools": []
+  },
+  {
+    "id": "DR-LNX-025",
+    "title": "SSH Hardening: Long LoginGraceTime",
+    "aliases": [],
+    "source_tools": [
+      "dredge"
+    ],
+    "risk": "LOW",
+    "description": "sshd LoginGraceTime is 0 (unlimited) or longer than 60 seconds.",
+    "impact": "A long grace time keeps unauthenticated connections open, aiding DoS and brute-force.",
+    "cwe": [
+      "CWE-400"
+    ],
+    "cve_examples": [],
+    "cvss_v3_base": null,
+    "cvss_vector": "",
+    "nessus_plugin_ids": [],
+    "qualys_qids": [],
+    "owasp_web": "",
+    "owasp_api": "",
+    "nist_csf2": [
+      "PR.AC-7"
+    ],
+    "nist_800_53": [],
+    "nist_800_171": [],
+    "pci_dss_4": [],
+    "iso_27001": [],
+    "iso_27002": [],
+    "soc2": [],
+    "hitrust": [],
+    "gdpr": [],
+    "mitre_attack": [],
+    "searchsploit_terms": [],
+    "metasploit_modules": [],
+    "kev": false,
+    "remediation_brief": "Set LoginGraceTime to 60 seconds or less.",
+    "remediation_component": "SSH Configuration",
+    "remediation_category": "Linux Endpoint Hardening",
+    "remediation_effort": "",
+    "validation_tools": []
+  },
+  {
+    "id": "DR-LNX-030",
+    "title": "Host Firewall: No Active Firewall",
+    "aliases": [],
+    "source_tools": [
+      "dredge"
+    ],
+    "risk": "MEDIUM",
+    "description": "No active host firewall (ufw/nftables/iptables/firewalld) was detected.",
+    "impact": "Every listening service is reachable from any attached network without a host firewall.",
+    "cwe": [
+      "CWE-284"
+    ],
+    "cve_examples": [],
+    "cvss_v3_base": 5.3,
+    "cvss_vector": "",
+    "nessus_plugin_ids": [],
+    "qualys_qids": [],
+    "owasp_web": "",
+    "owasp_api": "",
+    "nist_csf2": [
+      "PR.AC-5"
+    ],
+    "nist_800_53": [],
+    "nist_800_171": [],
+    "pci_dss_4": [],
+    "iso_27001": [],
+    "iso_27002": [],
+    "soc2": [],
+    "hitrust": [],
+    "gdpr": [],
+    "mitre_attack": [],
+    "searchsploit_terms": [],
+    "metasploit_modules": [],
+    "kev": false,
+    "remediation_brief": "Enable a host firewall with a default-deny inbound policy and allow only required ports.",
+    "remediation_component": "Host Firewall",
+    "remediation_category": "Linux Endpoint Hardening",
+    "remediation_effort": "",
+    "validation_tools": []
+  },
+  {
+    "id": "DR-LNX-031",
+    "title": "Host Firewall: Default-Allow Inbound Policy",
+    "aliases": [],
+    "source_tools": [
+      "dredge"
+    ],
+    "risk": "MEDIUM",
+    "description": "The host firewall is active but its default inbound policy is allow.",
+    "impact": "A default-allow policy exposes any newly-started service unless an explicit deny rule exists.",
+    "cwe": [
+      "CWE-284"
+    ],
+    "cve_examples": [],
+    "cvss_v3_base": 5.3,
+    "cvss_vector": "",
+    "nessus_plugin_ids": [],
+    "qualys_qids": [],
+    "owasp_web": "",
+    "owasp_api": "",
+    "nist_csf2": [
+      "PR.AC-5"
+    ],
+    "nist_800_53": [],
+    "nist_800_171": [],
+    "pci_dss_4": [],
+    "iso_27001": [],
+    "iso_27002": [],
+    "soc2": [],
+    "hitrust": [],
+    "gdpr": [],
+    "mitre_attack": [],
+    "searchsploit_terms": [],
+    "metasploit_modules": [],
+    "kev": false,
+    "remediation_brief": "Set the default inbound policy to deny and allow only required services.",
+    "remediation_component": "Host Firewall",
+    "remediation_category": "Linux Endpoint Hardening",
+    "remediation_effort": "",
+    "validation_tools": []
+  },
+  {
+    "id": "DR-LNX-032",
+    "title": "Network Configuration: IP Forwarding Enabled",
+    "aliases": [],
+    "source_tools": [
+      "dredge"
+    ],
+    "risk": "MEDIUM",
+    "description": "net.ipv4.ip_forward is enabled on a host not intended to route.",
+    "impact": "IP forwarding can be abused for pivoting and to bypass network segmentation.",
+    "cwe": [
+      "CWE-284"
+    ],
+    "cve_examples": [],
+    "cvss_v3_base": 4.3,
+    "cvss_vector": "",
+    "nessus_plugin_ids": [],
+    "qualys_qids": [],
+    "owasp_web": "",
+    "owasp_api": "",
+    "nist_csf2": [
+      "PR.AC-5"
+    ],
+    "nist_800_53": [],
+    "nist_800_171": [],
+    "pci_dss_4": [],
+    "iso_27001": [],
+    "iso_27002": [],
+    "soc2": [],
+    "hitrust": [],
+    "gdpr": [],
+    "mitre_attack": [],
+    "searchsploit_terms": [],
+    "metasploit_modules": [],
+    "kev": false,
+    "remediation_brief": "Set net.ipv4.ip_forward=0 unless the host is an intended router.",
+    "remediation_component": "Kernel Parameters",
+    "remediation_category": "Linux Endpoint Hardening",
+    "remediation_effort": "",
+    "validation_tools": []
+  },
+  {
+    "id": "DR-LNX-033",
+    "title": "Exposed Service: Cleartext/Legacy Service Listening",
+    "aliases": [],
+    "source_tools": [
+      "dredge"
+    ],
+    "risk": "HIGH",
+    "description": "A legacy/cleartext service (Telnet, FTP, rsh, TFTP, finger, NFS, etc.) is listening on a non-loopback address.",
+    "impact": "Cleartext services transmit credentials/data unencrypted and have a long history of remote exploits.",
+    "cwe": [
+      "CWE-319"
+    ],
+    "cve_examples": [],
+    "cvss_v3_base": 7.4,
+    "cvss_vector": "",
+    "nessus_plugin_ids": [],
+    "qualys_qids": [],
+    "owasp_web": "",
+    "owasp_api": "",
+    "nist_csf2": [
+      "PR.DS-2"
+    ],
+    "nist_800_53": [],
+    "nist_800_171": [],
+    "pci_dss_4": [],
+    "iso_27001": [],
+    "iso_27002": [],
+    "soc2": [],
+    "hitrust": [],
+    "gdpr": [],
+    "mitre_attack": [],
+    "searchsploit_terms": [],
+    "metasploit_modules": [],
+    "kev": false,
+    "remediation_brief": "Disable the service and use an encrypted replacement (SSH/SFTP).",
+    "remediation_component": "Network Services",
+    "remediation_category": "Linux Endpoint Hardening",
+    "remediation_effort": "",
+    "validation_tools": []
+  },
+  {
+    "id": "DR-LNX-034",
+    "title": "Network Services: Insecure Package Installed",
+    "aliases": [],
+    "source_tools": [
+      "dredge"
+    ],
+    "risk": "MEDIUM",
+    "description": "An insecure/legacy network package (telnetd, rsh-server, tftpd, NIS, etc.) is installed.",
+    "impact": "Such packages provide cleartext or weakly-authenticated services and are frequent footholds even when idle.",
+    "cwe": [
+      "CWE-1104"
+    ],
+    "cve_examples": [],
+    "cvss_v3_base": 5.3,
+    "cvss_vector": "",
+    "nessus_plugin_ids": [],
+    "qualys_qids": [],
+    "owasp_web": "",
+    "owasp_api": "",
+    "nist_csf2": [
+      "PR.IP-1"
+    ],
+    "nist_800_53": [],
+    "nist_800_171": [],
+    "pci_dss_4": [],
+    "iso_27001": [],
+    "iso_27002": [],
+    "soc2": [],
+    "hitrust": [],
+    "gdpr": [],
+    "mitre_attack": [],
+    "searchsploit_terms": [],
+    "metasploit_modules": [],
+    "kev": false,
+    "remediation_brief": "Remove unneeded legacy packages and replace with encrypted equivalents.",
+    "remediation_component": "Installed Software",
+    "remediation_category": "Linux Endpoint Hardening",
+    "remediation_effort": "",
+    "validation_tools": []
+  },
+  {
+    "id": "DR-LNX-040",
+    "title": "Kernel Hardening: Insecure Kernel Parameter",
+    "aliases": [],
+    "source_tools": [
+      "dredge"
+    ],
+    "risk": "MEDIUM",
+    "description": "A kernel sysctl parameter is set to a value weaker than the recommended hardened value (ASLR, kptr_restrict, redirects, suid_dumpable, etc.).",
+    "impact": "Weak kernel parameters make memory-corruption exploitation more reliable or expose the host to spoofing/redirect attacks.",
+    "cwe": [
+      "CWE-1188"
+    ],
+    "cve_examples": [],
+    "cvss_v3_base": 5.3,
+    "cvss_vector": "",
+    "nessus_plugin_ids": [],
+    "qualys_qids": [],
+    "owasp_web": "",
+    "owasp_api": "",
+    "nist_csf2": [
+      "PR.IP-1"
+    ],
+    "nist_800_53": [],
+    "nist_800_171": [],
+    "pci_dss_4": [],
+    "iso_27001": [],
+    "iso_27002": [],
+    "soc2": [],
+    "hitrust": [],
+    "gdpr": [],
+    "mitre_attack": [],
+    "searchsploit_terms": [],
+    "metasploit_modules": [],
+    "kev": false,
+    "remediation_brief": "Set the parameter to its hardened value in /etc/sysctl.d and apply with sysctl --system.",
+    "remediation_component": "Kernel Parameters",
+    "remediation_category": "Linux Endpoint Hardening",
+    "remediation_effort": "",
+    "validation_tools": []
+  },
+  {
+    "id": "DR-LNX-041",
+    "title": "Kernel Hardening: Unnecessary Module Loaded",
+    "aliases": [],
+    "source_tools": [
+      "dredge"
+    ],
+    "risk": "LOW",
+    "description": "An unnecessary/legacy kernel module (legacy filesystem, rare protocol, usb-storage) is loaded.",
+    "impact": "Unused modules expand the kernel attack surface and may enable data exfiltration.",
+    "cwe": [
+      "CWE-1188"
+    ],
+    "cve_examples": [],
+    "cvss_v3_base": null,
+    "cvss_vector": "",
+    "nessus_plugin_ids": [],
+    "qualys_qids": [],
+    "owasp_web": "",
+    "owasp_api": "",
+    "nist_csf2": [
+      "PR.IP-1"
+    ],
+    "nist_800_53": [],
+    "nist_800_171": [],
+    "pci_dss_4": [],
+    "iso_27001": [],
+    "iso_27002": [],
+    "soc2": [],
+    "hitrust": [],
+    "gdpr": [],
+    "mitre_attack": [],
+    "searchsploit_terms": [],
+    "metasploit_modules": [],
+    "kev": false,
+    "remediation_brief": "Blacklist unneeded modules in /etc/modprobe.d and unload them.",
+    "remediation_component": "Kernel Modules",
+    "remediation_category": "Linux Endpoint Hardening",
+    "remediation_effort": "",
+    "validation_tools": []
+  },
+  {
+    "id": "DR-LNX-042",
+    "title": "Mandatory Access Control: AppArmor Not Enabled",
+    "aliases": [],
+    "source_tools": [
+      "dredge"
+    ],
+    "risk": "LOW",
+    "description": "AppArmor is not enabled on the host.",
+    "impact": "Without MAC, a compromised service runs with full discretionary permissions, increasing blast radius.",
+    "cwe": [
+      "CWE-284"
+    ],
+    "cve_examples": [],
+    "cvss_v3_base": null,
+    "cvss_vector": "",
+    "nessus_plugin_ids": [],
+    "qualys_qids": [],
+    "owasp_web": "",
+    "owasp_api": "",
+    "nist_csf2": [
+      "PR.PT-3"
+    ],
+    "nist_800_53": [],
+    "nist_800_171": [],
+    "pci_dss_4": [],
+    "iso_27001": [],
+    "iso_27002": [],
+    "soc2": [],
+    "hitrust": [],
+    "gdpr": [],
+    "mitre_attack": [],
+    "searchsploit_terms": [],
+    "metasploit_modules": [],
+    "kev": false,
+    "remediation_brief": "Enable AppArmor (or SELinux) and load enforcing profiles for network-facing services.",
+    "remediation_component": "Mandatory Access Control",
+    "remediation_category": "Linux Endpoint Hardening",
+    "remediation_effort": "",
+    "validation_tools": []
+  },
+  {
+    "id": "DR-LNX-050",
+    "title": "Filesystem: Overly Permissive /etc/shadow",
+    "aliases": [],
+    "source_tools": [
+      "dredge"
+    ],
+    "risk": "HIGH",
+    "description": "/etc/shadow has permissions looser than 640.",
+    "impact": "A world- or group-readable shadow file exposes password hashes for offline cracking.",
+    "cwe": [
+      "CWE-732"
+    ],
+    "cve_examples": [],
+    "cvss_v3_base": 7.0,
+    "cvss_vector": "",
+    "nessus_plugin_ids": [],
+    "qualys_qids": [],
+    "owasp_web": "",
+    "owasp_api": "",
+    "nist_csf2": [
+      "PR.AC-1"
+    ],
+    "nist_800_53": [],
+    "nist_800_171": [],
+    "pci_dss_4": [],
+    "iso_27001": [],
+    "iso_27002": [],
+    "soc2": [],
+    "hitrust": [],
+    "gdpr": [],
+    "mitre_attack": [],
+    "searchsploit_terms": [],
+    "metasploit_modules": [],
+    "kev": false,
+    "remediation_brief": "chown root:shadow /etc/shadow && chmod 640 /etc/shadow.",
+    "remediation_component": "File Permissions",
+    "remediation_category": "Linux Endpoint Hardening",
+    "remediation_effort": "",
+    "validation_tools": []
+  },
+  {
+    "id": "DR-LNX-051",
+    "title": "Filesystem: /tmp Not a Separate Partition",
+    "aliases": [],
+    "source_tools": [
+      "dredge"
+    ],
+    "risk": "LOW",
+    "description": "/tmp is not mounted as its own filesystem.",
+    "impact": "Without a separate /tmp the nodev/nosuid/noexec protections cannot be applied and /tmp can exhaust the root FS.",
+    "cwe": [
+      "CWE-284"
+    ],
+    "cve_examples": [],
+    "cvss_v3_base": null,
+    "cvss_vector": "",
+    "nessus_plugin_ids": [],
+    "qualys_qids": [],
+    "owasp_web": "",
+    "owasp_api": "",
+    "nist_csf2": [
+      "PR.IP-1"
+    ],
+    "nist_800_53": [],
+    "nist_800_171": [],
+    "pci_dss_4": [],
+    "iso_27001": [],
+    "iso_27002": [],
+    "soc2": [],
+    "hitrust": [],
+    "gdpr": [],
+    "mitre_attack": [],
+    "searchsploit_terms": [],
+    "metasploit_modules": [],
+    "kev": false,
+    "remediation_brief": "Create a dedicated /tmp (partition or tmpfs) with nodev,nosuid,noexec.",
+    "remediation_component": "Filesystem Layout",
+    "remediation_category": "Linux Endpoint Hardening",
+    "remediation_effort": "",
+    "validation_tools": []
+  },
+  {
+    "id": "DR-LNX-052",
+    "title": "Filesystem: Weak Mount Options",
+    "aliases": [],
+    "source_tools": [
+      "dredge"
+    ],
+    "risk": "LOW",
+    "description": "A writable partition is missing recommended mount options (nodev/nosuid/noexec).",
+    "impact": "Missing options allow device nodes, setuid binaries or executables to run from user-writable storage.",
+    "cwe": [
+      "CWE-284"
+    ],
+    "cve_examples": [],
+    "cvss_v3_base": null,
+    "cvss_vector": "",
+    "nessus_plugin_ids": [],
+    "qualys_qids": [],
+    "owasp_web": "",
+    "owasp_api": "",
+    "nist_csf2": [
+      "PR.IP-1"
+    ],
+    "nist_800_53": [],
+    "nist_800_171": [],
+    "pci_dss_4": [],
+    "iso_27001": [],
+    "iso_27002": [],
+    "soc2": [],
+    "hitrust": [],
+    "gdpr": [],
+    "mitre_attack": [],
+    "searchsploit_terms": [],
+    "metasploit_modules": [],
+    "kev": false,
+    "remediation_brief": "Add the recommended options to the fstab entry and remount.",
+    "remediation_component": "Filesystem Layout",
+    "remediation_category": "Linux Endpoint Hardening",
+    "remediation_effort": "",
+    "validation_tools": []
+  },
+  {
+    "id": "DR-LNX-053",
+    "title": "Filesystem: World-Writable Directory Without Sticky Bit",
+    "aliases": [],
+    "source_tools": [
+      "dredge"
+    ],
+    "risk": "MEDIUM",
+    "description": "A world-writable directory lacks the sticky bit.",
+    "impact": "Any user can rename/delete others' files, enabling file-squatting and symlink attacks.",
+    "cwe": [
+      "CWE-732"
+    ],
+    "cve_examples": [],
+    "cvss_v3_base": 5.0,
+    "cvss_vector": "",
+    "nessus_plugin_ids": [],
+    "qualys_qids": [],
+    "owasp_web": "",
+    "owasp_api": "",
+    "nist_csf2": [
+      "PR.AC-4"
+    ],
+    "nist_800_53": [],
+    "nist_800_171": [],
+    "pci_dss_4": [],
+    "iso_27001": [],
+    "iso_27002": [],
+    "soc2": [],
+    "hitrust": [],
+    "gdpr": [],
+    "mitre_attack": [],
+    "searchsploit_terms": [],
+    "metasploit_modules": [],
+    "kev": false,
+    "remediation_brief": "Add the sticky bit (chmod +t) or tighten directory permissions.",
+    "remediation_component": "File Permissions",
+    "remediation_category": "Linux Endpoint Hardening",
+    "remediation_effort": "",
+    "validation_tools": []
+  },
+  {
+    "id": "DR-LNX-054",
+    "title": "Privilege Escalation: Unexpected SUID Binary",
+    "aliases": [],
+    "source_tools": [
+      "dredge"
+    ],
+    "risk": "MEDIUM",
+    "description": "A SUID binary outside the standard allow-list was found.",
+    "impact": "Non-standard SUID binaries are a classic local privilege-escalation vector (GTFOBins).",
+    "cwe": [
+      "CWE-250"
+    ],
+    "cve_examples": [],
+    "cvss_v3_base": 6.7,
+    "cvss_vector": "",
+    "nessus_plugin_ids": [],
+    "qualys_qids": [],
+    "owasp_web": "",
+    "owasp_api": "",
+    "nist_csf2": [
+      "PR.AC-4"
+    ],
+    "nist_800_53": [],
+    "nist_800_171": [],
+    "pci_dss_4": [],
+    "iso_27001": [],
+    "iso_27002": [],
+    "soc2": [],
+    "hitrust": [],
+    "gdpr": [],
+    "mitre_attack": [],
+    "searchsploit_terms": [],
+    "metasploit_modules": [],
+    "kev": false,
+    "remediation_brief": "Review each SUID binary; remove the SUID bit where not required and investigate unknowns.",
+    "remediation_component": "File Permissions",
+    "remediation_category": "Linux Endpoint Hardening",
+    "remediation_effort": "",
+    "validation_tools": []
+  },
+  {
+    "id": "DR-LNX-055",
+    "title": "Persistence: World-Writable Cron Location",
+    "aliases": [],
+    "source_tools": [
+      "dredge"
+    ],
+    "risk": "HIGH",
+    "description": "A cron file or directory is world-writable.",
+    "impact": "Any user who can write to a cron location can schedule commands that run as root.",
+    "cwe": [
+      "CWE-732"
+    ],
+    "cve_examples": [],
+    "cvss_v3_base": 7.8,
+    "cvss_vector": "",
+    "nessus_plugin_ids": [],
+    "qualys_qids": [],
+    "owasp_web": "",
+    "owasp_api": "",
+    "nist_csf2": [
+      "PR.AC-4"
+    ],
+    "nist_800_53": [],
+    "nist_800_171": [],
+    "pci_dss_4": [],
+    "iso_27001": [],
+    "iso_27002": [],
+    "soc2": [],
+    "hitrust": [],
+    "gdpr": [],
+    "mitre_attack": [],
+    "searchsploit_terms": [],
+    "metasploit_modules": [],
+    "kev": false,
+    "remediation_brief": "Restrict cron directories to root:root 0700/0600.",
+    "remediation_component": "Scheduled Tasks",
+    "remediation_category": "Linux Endpoint Hardening",
+    "remediation_effort": "",
+    "validation_tools": []
+  },
+  {
+    "id": "DR-LNX-056",
+    "title": "Boot Security: No GRUB Bootloader Password",
+    "aliases": [],
+    "source_tools": [
+      "dredge"
+    ],
+    "risk": "MEDIUM",
+    "description": "No GRUB bootloader password is set.",
+    "impact": "Anyone with console/physical access can edit boot parameters (init=/bin/bash) to gain root.",
+    "cwe": [
+      "CWE-284"
+    ],
+    "cve_examples": [],
+    "cvss_v3_base": 4.6,
+    "cvss_vector": "",
+    "nessus_plugin_ids": [],
+    "qualys_qids": [],
+    "owasp_web": "",
+    "owasp_api": "",
+    "nist_csf2": [
+      "PR.AC-2"
+    ],
+    "nist_800_53": [],
+    "nist_800_171": [],
+    "pci_dss_4": [],
+    "iso_27001": [],
+    "iso_27002": [],
+    "soc2": [],
+    "hitrust": [],
+    "gdpr": [],
+    "mitre_attack": [],
+    "searchsploit_terms": [],
+    "metasploit_modules": [],
+    "kev": false,
+    "remediation_brief": "Set a GRUB superuser and password_pbkdf2 and regenerate grub.cfg.",
+    "remediation_component": "Boot Configuration",
+    "remediation_category": "Linux Endpoint Hardening",
+    "remediation_effort": "",
+    "validation_tools": []
   }
 ]

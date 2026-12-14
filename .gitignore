@@ -1,2 +1,6 @@
 __pycache__/
 *.pyc
+# local runtime artifacts (findings DB, checkpoints, collection output)
+*.db
+checkpoint.json
+dredge_collection_*.json
